@@ -1,0 +1,254 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.app {
+  width: 100%;
+  max-width: 480px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+
+header {
+  padding: 28px 28px 16px;
+  border-bottom: 1px solid #eee;
+}
+
+header h1 {
+  font-size: 26px;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+header p {
+  font-size: 13px;
+  color: #888;
+}
+
+.input-row {
+  display: flex;
+  gap: 8px;
+  padding: 20px 28px;
+  /* 텍스트 입력칸 + 날짜 입력칸 + 추가 버튼이 좁은 화면에서
+     겹치지 않도록 다음 줄로 자연스럽게 내려갈 수 있게 합니다. */
+  flex-wrap: wrap;
+}
+
+.input-row input {
+  flex: 1;
+  padding: 12px 14px;
+  border: 1.5px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+/* 마감일(date) 입력칸 — 텍스트 칸과 같은 모양이지만
+   너비는 내용에 맞게 작게 가져갑니다. */
+.input-row input[type="date"] {
+  flex: 0 0 auto;
+  min-width: 150px;
+  padding: 12px 12px;
+  font-size: 14px;
+  color: #555;
+}
+
+.input-row input:focus {
+  border-color: #667eea;
+}
+
+.input-row button {
+  padding: 0 18px;
+  background: #667eea;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.input-row button:hover {
+  background: #5568d3;
+}
+
+.filters {
+  display: flex;
+  gap: 6px;
+  padding: 0 28px 12px;
+}
+
+.filters button {
+  flex: 1;
+  padding: 8px 0;
+  background: #f5f5f7;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #555;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filters button.active {
+  background: #667eea;
+  color: #fff;
+}
+
+ul.list {
+  list-style: none;
+  max-height: 50vh;
+  overflow-y: auto;
+  padding: 0 28px;
+}
+
+ul.list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+ul.list li:last-child {
+  border-bottom: none;
+}
+
+ul.list input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: #667eea;
+}
+
+/* 중요도 배지 — 클릭하면 다음 단계로 순환합니다 */
+ul.list .priority-badge {
+  flex-shrink: 0;
+  padding: 3px 8px;
+  border: none;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: -0.2px;
+  transition: filter 0.15s, transform 0.05s;
+  user-select: none;
+}
+
+ul.list .priority-badge:hover {
+  filter: brightness(0.92);
+}
+
+ul.list .priority-badge:active {
+  transform: scale(0.95);
+}
+
+/* 높음 — 빨강 계열 */
+ul.list .priority-high {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* 보통 — 회색 계열(기본값) */
+ul.list .priority-medium {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+/* 낮음 — 초록 계열 */
+ul.list .priority-low {
+  background: #dcfce7;
+  color: #166534;
+}
+
+ul.list .text {
+  flex: 1;
+  font-size: 15px;
+  color: #333;
+  word-break: break-word;
+}
+
+ul.list li.done .text {
+  text-decoration: line-through;
+  color: #aaa;
+}
+
+ul.list .delete {
+  background: transparent;
+  border: none;
+  color: #c0392b;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+ul.list .delete:hover {
+  background: #fdecea;
+}
+
+/* 마감일이 지난(연체된) 항목 — 왼쪽에 빨간 띠를 둘러
+   한눈에 "급한 일!"임을 알아볼 수 있게 합니다. */
+ul.list li.overdue {
+  border-left: 4px solid #ef4444;
+  padding-left: 8px;
+}
+
+/* 마감일 텍스트(예: "📅 2026-05-17") — 작고 연한 회색으로 표시.
+   일반 글씨와 구분되되 본문을 가리지 않도록 살짝만 강조합니다. */
+ul.list .due-text {
+  font-size: 12px;
+  color: #888;
+  margin-left: 4px;
+}
+
+/* 연체 상태에서는 마감일 글씨도 빨간 굵은 글씨로 강조 */
+ul.list li.overdue .due-text {
+  color: #ef4444;
+  font-weight: 600;
+}
+
+ul.list li.empty {
+  justify-content: center;
+  padding: 40px 0;
+  color: #aaa;
+  font-size: 14px;
+  border-bottom: none;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 28px;
+  background: #fafafa;
+  border-top: 1px solid #eee;
+  font-size: 13px;
+  color: #888;
+}
+
+footer button {
+  background: transparent;
+  border: none;
+  color: #888;
+  cursor: pointer;
+  font-size: 13px;
+  text-decoration: underline;
+}
+
+footer button:hover {
+  color: #c0392b;
+}

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo App v2</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!--
+    ES Modules require an HTTP origin. Open via a static server:
+      npx serve todo-app-v2
+    or VS Code Live Server. Opening as file:// will fail to load modules.
+  -->
+  <div class="app">
+    <header>
+      <h1>📝 Todo App v2</h1>
+      <p>Clean Architecture · localStorage 자동 저장</p>
+    </header>
+
+    <form class="input-row" id="form">
+      <input id="input" type="text" placeholder="할 일을 입력하세요..." autocomplete="off" />
+      <!-- 마감일 입력칸(선택). 비워두면 마감일 없이 추가됩니다. -->
+      <input id="due" type="date" aria-label="마감일(선택)" />
+      <button type="submit">추가</button>
+    </form>
+
+    <div class="filters">
+      <button type="button" data-filter="all" class="active">전체</button>
+      <button type="button" data-filter="active">진행중</button>
+      <button type="button" data-filter="done">완료</button>
+    </div>
+
+    <ul class="list" id="list"></ul>
+
+    <footer>
+      <span id="count">0개 남음</span>
+      <button type="button" id="clearDone">완료 항목 삭제</button>
+    </footer>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
